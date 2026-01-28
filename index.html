@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Individual Asesmen Psikologis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================= */
+        /* 1. VARIABEL & GAYA DASAR                  */
+        /* ========================================= */
+        :root {
+            --primary-color: #34495e; 
+            --secondary-color: #ecf0f1; 
+            --text-color: #2c3e50; 
+            --border-color: #bdc3c7; 
+            --accent-color: #27ae60; 
+            
+            /* Warna Status Kualitatif */
+            --color-sb: #2ecc71; /* Sangat Berkembang (Hijau) */
+            --color-ksp: #3498db; /* Berkembang Sesuai Pantauan (Biru) */
+            --color-berkembang: #f1c40f; /* Berkembang (Kuning) */
+            --color-sdg: #e67e22; /* Sedang Berkembang (Oranye) */
+            --color-krg: #e74c3c; /* Kurang Berkembang (Merah) */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9; 
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 10pt;
+        }
+
+        /* Watermark Rahasia */
+        #rahasia-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            color: rgba(44, 62, 80, 0.04);
+            font-size: 6em; 
+            font-weight: 700;
+            pointer-events: none;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        /* ========================================= */
+        /* 2. HEADER & LAYOUT UTAMA                  */
+        /* ========================================= */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color); 
+            position: relative;
+        }
+
+        .school-logo {
+            position: absolute; 
+            top: 25px;
+            left: 40px;
+            width: 70px; 
+            height: auto;
+            background-color: white; 
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        header h1 { font-size: 1.6em; margin: 0; letter-spacing: 1px; }
+        .header-info h2 { font-size: 1.2em; margin: 10px 0 5px 0; font-weight: 400; }
+        .header-info p { font-size: 0.9em; opacity: 0.8; margin: 0; }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 40px;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        section h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px;
+            margin-top: 35px;
+            font-weight: 600;
+            font-size: 1.3em;
+        }
+
+        hr { border: 0; height: 1px; background-color: var(--border-color); margin: 30px 0; }
+
+        /* ========================================= */
+        /* 3. DAFTAR ISI & LEGEND                    */
+        /* ========================================= */
+        .toc-list {
+            font-size: 0.95em;
+            padding-left: 20px;
+            list-style-type: none; 
+            counter-reset: toc-counter; 
+        }
+        .toc-list li {
+            counter-increment: toc-counter; 
+            margin-bottom: 5px;
+        }
+        .toc-list li::before {
+            content: counter(toc-counter, upper-roman) ". "; 
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .toc-list li a { text-decoration: none; color: var(--text-color); }
+
+        .legend-container {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            display: flex;
+            flex-wrap: wrap; 
+            align-items: center;
+            border: 1px solid #dcdde1;
+        }
+        .legend-container h4 {
+            width: 100%; font-size: 0.9em; margin: 0 0 10px 0; color: var(--primary-color);
+        }
+        .legend-item {
+            font-size: 0.8em; margin-right: 15px; display: flex; align-items: center; font-weight: 600;
+        }
+
+        /* ========================================= */
+        /* 4. TABEL & IKON STATUS                    */
+        /* ========================================= */
+        .psikogram-table {
+            width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95em;
+        }
+        .psikogram-table th, .psikogram-table td {
+            padding: 12px 15px; border: 1px solid var(--border-color); text-align: left;
+        }
+        .psikogram-table thead th { background-color: #f8f9fa; color: var(--primary-color); }
+
+        .status-icon {
+            display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+            margin-right: 8px; vertical-align: middle; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .status-icon.sb { background-color: var(--color-sb); } 
+        .status-icon.ksp { background-color: var(--color-ksp); } 
+        .status-icon.berkembang { background-color: var(--color-berkembang); } 
+        .status-icon.sdg { background-color: var(--color-sdg); } 
+        .status-icon.krg { background-color: var(--color-krg); } 
+
+        /* ========================================= */
+        /* 5. ELEMEN TAMBAHAN                        */
+        /* ========================================= */
+        .note-quote {
+            background-color: #fcfcfc; border-left: 5px solid var(--accent-color); 
+            padding: 20px; margin: 25px 0; font-style: italic; border-radius: 4px;
+        }
+
+        .umpan-balik-area {
+            min-height: 100px; width: 100%; border: 1px dashed var(--primary-color); 
+            margin-top: 15px; border-radius: 4px;
+        }
+
+        .references-list { font-size: 0.85em; padding-left: 20px; line-height: 1.8; }
+        .references-list li { margin-bottom: 12px; }
+
+        /* ========================================= */
+        /* 6. TANDA TANGAN                           */
+        /* ========================================= */
+        #tanda-tangan { max-width: 850px; margin: 0 auto 50px auto; padding: 0 40px; }
+        .ttd-container { display: flex; justify-content: space-between; }
+        .ttd-box { width: 30%; text-align: center; font-size: 0.9em; }
+        .signature-image { width: 100px; height: auto; margin: 10px auto; display: block; }
+        .signature-line { border-bottom: 1px solid #000; display: inline-block; width: 80%; margin-top: 15px; }
+        
+        /* Fitur Hidden */
+        .hidden-ttd { display: none !important; }
+
+        footer {
+            text-align: center; padding: 25px; background-color: var(--secondary-color);
+            font-size: 0.8em; color: #7f8c8d;
+        }
+
+        /* ========================================= */
+        /* 7. PRINT STYLES                           */
+        /* ========================================= */
+        @media print {
+            body { background-color: white; }
+            main { box-shadow: none; border: none; width: 100%; margin: 0; padding: 0; }
+            header { display: none; }
+            #rahasia-watermark { color: rgba(0,0,0,0.08) !important; -webkit-print-color-adjust: exact; }
+            .status-icon, .legend-container { -webkit-print-color-adjust: exact; }
+            section { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="rahasia-watermark">DOKUMEN RAHASIA</div>
+    
+    <header>
+        <img src="logo_sekolah.png" alt="Logo" class="school-logo">
+        <h1>LAPORAN INDIVIDUAL ASESMEN PSIKOLOGIS</h1>
+        <div class="header-info">
+            <h2>Peserta Didik: [Nama Peserta Didik]</h2>
+            <p>Kelas: VII A | Tahun Ajaran 2025/2026</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="daftar-isi" style="margin-top:0;">
+            <h3>Daftar Isi</h3>
+            <ol class="toc-list">
+                <li><a href="#ringkasan">Ringkasan Hasil Asesmen</a></li>
+                <li><a href="#psikologis-inti">Profil Kognitif dan Motivasi</a></li>
+                <li><a href="#sosial-emosional">Profil Sosial-Emosional dan Karakter</a></li>
+                <li><a href="#rekomendasi">Kesimpulan dan Rekomendasi</a></li>
+                <li><a href="#umpan-balik">Umpan Balik Wali Murid</a></li>
+                <li><a href="#referensi">Referensi dan Dasar Teori</a></li>
+            </
